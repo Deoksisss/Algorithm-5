@@ -182,6 +182,24 @@ public final class Graph {
         return edge != null && edges.remove(edge);
     }
 
+    /**
+     * Меняет направление дуги, если после разворота не возникает дубликата.
+     * Для неориентированного графа операция не имеет смысла и отклоняется.
+     */
+    public boolean reverseEdge(Edge edge) {
+        if (!directed || edge == null || !edges.contains(edge)) {
+            return false;
+        }
+        String newFrom = edge.getTo();
+        String newTo = edge.getFrom();
+        if (findEdge(newFrom, newTo) != null) {
+            return false;
+        }
+        edge.setFrom(newFrom);
+        edge.setTo(newTo);
+        return true;
+    }
+
     public void clear() {
         edges.clear();
         vertices.clear();

@@ -9,11 +9,13 @@ import ru.chelgu.alg5.algorithms.TraversalAlgorithms;
 import ru.chelgu.alg5.io.DemoData;
 import ru.chelgu.alg5.io.GraphIO;
 import ru.chelgu.alg5.model.AlgorithmRun;
+import ru.chelgu.alg5.model.Edge;
 import ru.chelgu.alg5.model.Graph;
 
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -66,6 +68,24 @@ class GraphAlgorithmsTest {
         negative.addEdge("A", "B", -1, 1);
         assertThrows(IllegalArgumentException.class,
                 () -> ShortestPathAlgorithms.run(negative, "A", "B"));
+    }
+
+    @Test
+    void reverseEdgeRejectsDuplicate() {
+        Graph graph = new Graph("reverse", true);
+        graph.addVertex("A", 0, 0);
+        graph.addVertex("B", 10, 10);
+        Edge edge = graph.addEdge("A", "B", 1, 1);
+        graph.addEdge("B", "A", 2, 2);
+
+        assertFalse(graph.reverseEdge(edge));
+        assertEquals("A", edge.getFrom());
+        assertEquals("B", edge.getTo());
+
+        graph.removeEdge(graph.findEdge("B", "A"));
+        assertTrue(graph.reverseEdge(edge));
+        assertEquals("B", edge.getFrom());
+        assertEquals("A", edge.getTo());
     }
 
     @Test

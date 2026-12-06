@@ -339,9 +339,10 @@ public final class EditorSidebar extends VBox {
             reverse.getStyleClass().addAll("secondary-button", "small-button");
             reverse.setMaxWidth(Double.MAX_VALUE);
             reverse.setOnAction(event -> {
-                String oldFrom = edge.getFrom();
-                edge.setFrom(edge.getTo());
-                edge.setTo(oldFrom);
+                if (!graph.reverseEdge(edge)) {
+                    validation.setText("Между этими вершинами уже есть ребро. Удалите встречное ребро или измените направление вручную.");
+                    return;
+                }
                 view.selectEdge(edge);
                 refresh();
                 if (listener != null) {
