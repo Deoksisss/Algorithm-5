@@ -61,8 +61,8 @@ public final class TraversalView extends AbstractTaskView {
         run.setMaxWidth(Double.MAX_VALUE);
         run.setOnAction(event -> runTraversal());
 
-        Label note = Ui.caption("Веса рёбер отображаются на графе; BFS использует очередь, DFS — стек рекурсивных вызовов. "
-                + "Стартовая вершина задаётся пользователем.");
+        Label note = Ui.caption("Веса рёбер отображаются на графе, но не влияют на порядок BFS/DFS. "
+                + "BFS использует очередь, DFS — стек рекурсивных вызовов. Стартовая вершина задаётся пользователем.");
         note.setWrapText(true);
         addAlgorithmControl(methodLabel, methods, startLabel, start, run, note);
     }

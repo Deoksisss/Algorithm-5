@@ -88,7 +88,7 @@ public final class MatrixDialog {
             values.add(row.getId());
             for (Vertex column : graph.getVertices()) {
                 Edge edge = graph.findEdge(row.getId(), column.getId());
-                values.add(edge == null ? "0" : StepSupport.num(edge.getWeight()));
+                values.add(edge == null ? "—" : StepSupport.num(edge.getWeight()));
             }
             rows.add(values);
         }
@@ -107,7 +107,7 @@ public final class MatrixDialog {
             values.add(row.getId());
             for (Vertex column : graph.getVertices()) {
                 Edge edge = graph.findEdge(row.getId(), column.getId());
-                values.add(edge == null ? "0" : StepSupport.num(edge.getCapacity()));
+                values.add(edge == null ? "—" : StepSupport.num(edge.getCapacity()));
             }
             rows.add(values);
         }
@@ -126,7 +126,7 @@ public final class MatrixDialog {
             values.add(row.getId());
             for (Vertex column : graph.getVertices()) {
                 Edge edge = graph.findEdge(row.getId(), column.getId());
-                values.add(edge == null ? "0" : StepSupport.num(edge.getFlow()));
+                values.add(edge == null ? "—" : StepSupport.num(edge.getFlow()));
             }
             rows.add(values);
         }

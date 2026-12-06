@@ -23,7 +23,7 @@ public final class FlowView extends AbstractTaskView {
 
     private void buildControls() {
         Label note = Ui.caption("Ориентированная сеть. Пропускная способность и поток на каждой дуге "
-                + "отображаются в формате f/c. Остаточные дуги показываются пунктиром.");
+                + "отображаются в формате f/c. Остаточные дуги показываются пунктиром в контексте текущего шага.");
         note.setWrapText(true);
 
         HBox ends = new HBox(8, field("Исток", source), field("Сток", sink));

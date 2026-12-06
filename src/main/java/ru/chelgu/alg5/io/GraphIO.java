@@ -147,11 +147,11 @@ public final class GraphIO {
             out.append(csv(row.getId()));
             for (Vertex column : graph.getVertices()) {
                 Edge edge = graph.findEdge(row.getId(), column.getId());
-                double value = 0;
+                out.append(';');
                 if (edge != null) {
-                    value = capacities ? edge.getCapacity() : edge.getWeight();
+                    double value = capacities ? edge.getCapacity() : edge.getWeight();
+                    out.append(matrixCell(value));
                 }
-                out.append(';').append(num(value));
             }
             out.append('\n');
         }
@@ -264,7 +264,8 @@ public final class GraphIO {
                 } catch (NumberFormatException ex) {
                     throw new IOException("Ячейка (" + (i + 1) + ", " + (j + 1) + ") не является числом: " + text);
                 }
-                if (value == 0) {
+                // «0» — отсутствие ребра (старый формат), «0.0» — ребро с нулевым весом.
+                if (value == 0 && !text.contains(".")) {
                     continue;
                 }
                 String to = ids.get(j);
@@ -359,6 +360,14 @@ public final class GraphIO {
             return Long.toString(Math.round(value));
         }
         return String.format(Locale.ROOT, "%.4f", value).replace(',', '.');
+    }
+
+    /**
+     * Отличает ребро с нулевым весом от отсутствия ребра: отсутствие ребра
+     * кодируется пустой ячейкой, а существующее ребро с нулём — «0.0».
+     */
+    private static String matrixCell(double value) {
+        return value == 0 ? "0.0" : num(value);
     }
 
     private static String oneLine(String value) {
