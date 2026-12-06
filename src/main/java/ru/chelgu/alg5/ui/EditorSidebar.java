@@ -190,7 +190,19 @@ public final class EditorSidebar extends VBox {
             check.getStyleClass().add("directed-check");
             check.setSelected(graph.isDirected());
             check.setOnAction(event -> {
-                graph.setDirected(check.isSelected());
+                boolean target = check.isSelected();
+                if (!graph.setDirected(target)) {
+                    check.setSelected(graph.isDirected());
+                    String message = "В графе есть встречные рёбра. Нельзя сделать его "
+                            + "неориентированным без потери ребра. Удалите одно из встречных рёбер.";
+                    validation.setText(message);
+                    if (listener != null) {
+                        listener.status("Ориентация не изменена: " + message);
+                    }
+                    Dialogs.warning(view.getScene() == null ? null : view.getScene().getWindow(),
+                            "Нельзя изменить ориентацию", message);
+                    return;
+                }
                 view.clearSelection();
                 refresh();
                 if (listener != null) {

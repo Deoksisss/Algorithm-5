@@ -355,9 +355,7 @@ public abstract class AbstractTaskView extends BorderPane {
     protected abstract void refreshChoices();
 
     protected void afterGraphReplaced(String message) {
-        if (forcedDirected != null) {
-            graph.setDirected(forcedDirected);
-        }
+        boolean orientationApplied = forcedDirected == null || graph.setDirected(forcedDirected);
         canvas.clearSelection();
         canvas.clearStep();
         canvas.refresh();
@@ -367,6 +365,13 @@ public abstract class AbstractTaskView extends BorderPane {
         stepPanel.showPlaceholder("Загружен новый граф", "Запустите алгоритм, чтобы построить новую визуализацию.");
         refreshMeta();
         refreshChoices();
+        if (!orientationApplied) {
+            String warning = "Граф загружен, но ориентацию задания применить нельзя: "
+                    + "в графе есть встречные рёбра.";
+            setStatus(warning);
+            Dialogs.warning(owner(), "Ориентация не изменена", warning);
+            return;
+        }
         setStatus(message);
     }
 
@@ -412,6 +417,13 @@ public abstract class AbstractTaskView extends BorderPane {
         }
         try {
             Graph loaded = GraphIO.load(chosen.toPath());
+            if (forcedDirected != null && !loaded.setDirected(forcedDirected)) {
+                Dialogs.warning(owner(), "Нельзя открыть граф",
+                        "В графе есть встречные рёбра, а задание требует "
+                                + (forcedDirected ? "ориентированный" : "неориентированный")
+                                + " граф. Удалите одно из встречных рёбер в файле.");
+                return;
+            }
             graph.replaceWith(loaded);
             fileLabel.setText(chosen.getName());
             afterGraphReplaced("Загружен файл " + chosen.getName() + ".");

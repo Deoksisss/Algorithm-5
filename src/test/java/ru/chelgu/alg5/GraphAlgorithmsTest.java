@@ -89,6 +89,24 @@ class GraphAlgorithmsTest {
     }
 
     @Test
+    void cannotLoseAntiparallelEdgesWhenSwitchingToUndirected() {
+        Graph graph = new Graph("orientation", true);
+        graph.addVertex("A", 0, 0);
+        graph.addVertex("B", 10, 10);
+        graph.addEdge("A", "B", 1, 1);
+        graph.addEdge("B", "A", 2, 2);
+
+        assertFalse(graph.setDirected(false));
+        assertTrue(graph.isDirected());
+        assertEquals(2, graph.edgeCount());
+
+        graph.removeEdge(graph.findEdge("B", "A"));
+        assertTrue(graph.setDirected(false));
+        assertFalse(graph.isDirected());
+        assertEquals(1, graph.edgeCount());
+    }
+
+    @Test
     void graphAndMatrixRoundTrip(@TempDir Path temp) throws Exception {
         Graph graph = DemoData.transport();
         Path file = temp.resolve("network.graph");
