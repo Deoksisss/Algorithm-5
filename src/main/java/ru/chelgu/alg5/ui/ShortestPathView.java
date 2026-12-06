@@ -32,6 +32,8 @@ public final class ShortestPathView extends AbstractTaskView {
         HBox endpoints = new HBox(8, fromBox, toBox);
         HBox.setHgrow(fromBox, Priority.ALWAYS);
         HBox.setHgrow(toBox, Priority.ALWAYS);
+        watchParameter(from);
+        watchParameter(to);
 
         Button swap = new Button("⇄  Поменять местами");
         swap.getStyleClass().addAll("ghost-button", "small-button");

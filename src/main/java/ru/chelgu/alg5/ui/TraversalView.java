@@ -43,6 +43,10 @@ public final class TraversalView extends AbstractTaskView {
         method.selectedToggleProperty().addListener((obs, oldToggle, selected) -> {
             if (selected == null && oldToggle != null) {
                 oldToggle.setSelected(true);
+                return;
+            }
+            if (oldToggle != null && selected != null) {
+                parametersChanged();
             }
         });
         HBox methods = new HBox(6, bfs, dfs);
@@ -50,6 +54,7 @@ public final class TraversalView extends AbstractTaskView {
         Label startLabel = Ui.label("Стартовая вершина", "field-label");
         start.getStyleClass().add("app-combo");
         start.setMaxWidth(Double.MAX_VALUE);
+        watchParameter(start);
 
         Button run = new Button("Показать обход");
         run.getStyleClass().addAll("primary-button", "wide-button");

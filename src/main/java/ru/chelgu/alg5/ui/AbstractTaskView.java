@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
@@ -292,14 +293,40 @@ public abstract class AbstractTaskView extends BorderPane {
     }
 
     protected void invalidateRun(String reason) {
+        invalidateRun("Граф изменён", reason);
+    }
+
+    protected void invalidateRun(String heading, String reason) {
         if (run != null) {
             run = null;
             currentStep = -1;
             playback.setRun(0);
             canvas.clearStep();
-            stepPanel.showPlaceholder("Граф изменён", "Пошаговая визуализация сброшена. Запустите алгоритм заново.");
+            stepPanel.showPlaceholder(heading, "Пошаговая визуализация сброшена. Запустите алгоритм заново.");
         }
         setStatus(reason);
+    }
+
+    /**
+     * Подписывает выпадающий список на сброс устаревшей визуализации.
+     */
+    protected void watchParameter(ComboBox<String> combo) {
+        combo.valueProperty().addListener((obs, oldValue, newValue) -> {
+            if (oldValue != null && !oldValue.equals(newValue)) {
+                parametersChanged();
+            }
+        });
+    }
+
+    /**
+     * Вызывается при изменении параметров запуска (метод, стартовая вершина,
+     * исток/сток, начало/конец пути), чтобы не показывать устаревший результат.
+     */
+    protected void parametersChanged() {
+        if (run != null) {
+            invalidateRun("Параметры изменены",
+                    "Параметры запуска изменены. Запустите алгоритм заново.");
+        }
     }
 
     protected void internalGraphChanged() {

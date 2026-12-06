@@ -29,6 +29,8 @@ public final class FlowView extends AbstractTaskView {
         HBox ends = new HBox(8, field("Исток", source), field("Сток", sink));
         HBox.setHgrow(ends.getChildren().get(0), Priority.ALWAYS);
         HBox.setHgrow(ends.getChildren().get(1), Priority.ALWAYS);
+        watchParameter(source);
+        watchParameter(sink);
 
         Button run = new Button("Найти максимальный поток");
         run.getStyleClass().addAll("primary-button", "wide-button");
