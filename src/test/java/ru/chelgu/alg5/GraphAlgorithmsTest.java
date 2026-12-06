@@ -39,6 +39,7 @@ class GraphAlgorithmsTest {
         AlgorithmRun run = MaxFlowAlgorithms.run(DemoData.transport(), "S", "T");
         assertEquals(19.0, run.getResultValue(), 1.0e-9);
         assertTrue(run.getSummary().contains("равен 19"));
+        assertTrue(run.getSummary().contains("Насыщенных дуг: 4"));
     }
 
     @Test

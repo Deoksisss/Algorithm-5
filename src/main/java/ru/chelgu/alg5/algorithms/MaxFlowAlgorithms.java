@@ -364,9 +364,13 @@ public final class MaxFlowAlgorithms {
                     .build());
         }
 
+        int saturatedEdges = 0;
         for (Edge edge : graph.getEdges()) {
             if (edge.getFlow() > EPS) {
                 resultEdges.add(edge.key());
+                if (Math.abs(edge.getCapacity() - edge.getFlow()) <= EPS) {
+                    saturatedEdges++;
+                }
             }
         }
         Map<String, Double> resultFlows = new LinkedHashMap<>();
@@ -381,7 +385,7 @@ public final class MaxFlowAlgorithms {
         }
         String summary = "Максимальный поток из " + source + " в " + sink + " равен "
                 + StepSupport.num(totalFlow) + ". Итераций Эдмондса—Карпа: " + iteration
-                + ". Насыщенных дуг: " + resultEdges.size() + ".";
+                + ". Насыщенных дуг: " + saturatedEdges + ".";
         steps.add(StepSupport.base("Результат",
                         summary + " Итоговые потоки показаны на дугах в формате f/c.",
                         0)
