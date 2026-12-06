@@ -11,6 +11,7 @@ import ru.chelgu.alg5.io.GraphIO;
 import ru.chelgu.alg5.model.AlgorithmRun;
 import ru.chelgu.alg5.model.Edge;
 import ru.chelgu.alg5.model.Graph;
+import ru.chelgu.alg5.model.Step;
 
 import java.nio.file.Path;
 
@@ -47,6 +48,16 @@ class GraphAlgorithmsTest {
         AlgorithmRun run = MstAlgorithms.run(DemoData.spanningTree());
         assertEquals(16.0, run.getResultValue(), 1.0e-9);
         assertEquals(6, run.getResultEdgeKeys().size());
+
+        Step last = run.getSteps().get(run.getSteps().size() - 1);
+        String markedStatus = null;
+        for (String[] row : last.getTableRows()) {
+            if (row[3].startsWith("→")) {
+                markedStatus = row[3];
+            }
+        }
+        assertTrue(markedStatus != null && !markedStatus.contains("ожидает"),
+                "final MST table must point at an edge that was actually examined");
     }
 
     @Test
