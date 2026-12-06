@@ -29,6 +29,8 @@ public final class EditorSidebar extends VBox {
         void edgeRequested(String from, String to);
 
         void status(String text);
+
+        void selectionChanged();
     }
 
     private final Graph graph;
@@ -58,13 +60,16 @@ public final class EditorSidebar extends VBox {
         Label eyebrow = Ui.label("РЕДАКТОР", "eyebrow");
         Label title = Ui.label("Граф и свойства", "card-title");
         stats.getStyleClass().add("editor-stats");
-        getChildren().addAll(eyebrow, title, stats, new Separator(), buildModeSwitcher(),
-                buildDirectedRow(), new Separator(), selectionBlock(), validation);
+        getChildren().addAll(eyebrow, title, stats, selectionBlock(), new Separator(),
+                buildModeSwitcher(), buildDirectedRow(), new Separator());
 
         view.setListener(new GraphView.Listener() {
             @Override
             public void selectionChanged() {
                 refreshSelection();
+                if (listener != null) {
+                    listener.selectionChanged();
+                }
             }
 
             @Override
