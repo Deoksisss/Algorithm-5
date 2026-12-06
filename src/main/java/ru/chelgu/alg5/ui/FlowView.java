@@ -93,7 +93,20 @@ public final class FlowView extends AbstractTaskView {
     }
 
     @Override
+    protected void parametersChanged() {
+        if (run != null) {
+            graph.clearFlows();
+        }
+        super.parametersChanged();
+        canvas.refresh();
+        refreshMeta();
+    }
+
+    @Override
     protected void onGraphChanged() {
+        graph.clearFlows();
+        canvas.refresh();
+        refreshMeta();
         refreshChoices();
     }
 }
