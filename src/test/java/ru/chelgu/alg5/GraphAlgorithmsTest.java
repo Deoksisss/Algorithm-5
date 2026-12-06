@@ -15,6 +15,7 @@ import ru.chelgu.alg5.model.Graph;
 import ru.chelgu.alg5.model.NodeVisual;
 import ru.chelgu.alg5.model.Step;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -198,6 +199,11 @@ class GraphAlgorithmsTest {
         Edge edge = imported.findEdge("A", "B");
         assertNotNull(edge);
         assertEquals(0.0, edge.getWeight(), 1.0e-9);
+
+        Path commaCsv = temp.resolve("zero-comma.csv");
+        Files.writeString(commaCsv, ";A;B\nA;0;0,0\nB;0,0;0\n");
+        Graph commaImported = GraphIO.importAdjacencyCsv(commaCsv, false);
+        assertNotNull(commaImported.findEdge("A", "B"));
     }
 
     @Test

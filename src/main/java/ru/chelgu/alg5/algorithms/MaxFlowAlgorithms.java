@@ -332,12 +332,13 @@ public final class MaxFlowAlgorithms {
 
             steps.add(StepSupport.base("Итерация " + iteration + " завершена",
                             "Поток увеличен на δ=" + StepSupport.num(bottleneck) + ". Суммарный поток из истока: "
-                                    + StepSupport.num(totalFlow) + ". Строим новую остаточную сеть и повторяем BFS.",
+                                    + StepSupport.num(totalFlow) + ". Показываем остаточные дуги вдоль изменённого пути; "
+                                    + "на следующем шаге BFS построит остаточную сеть заново.",
                             12)
                     .nodes(baseNodes(graph, source, sink, null, discovered, processed, Map.of(), pathNodes, Set.of()))
                     .edges(baseEdges(graph, Set.of(), Set.of(), null))
                     .edgeLabels(flowLabels(graph))
-                    .residuals(residualArcs(graph))
+                    .residuals(residualArcs(path))
                     .badge(source, "исток")
                     .badge(sink, "сток")
                     .variable("Итерация", Integer.toString(iteration))

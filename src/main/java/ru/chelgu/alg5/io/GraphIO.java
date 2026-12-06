@@ -258,14 +258,15 @@ public final class GraphIO {
                 if (text.isEmpty()) {
                     continue;
                 }
+                String normalized = text.replace(',', '.');
                 double value;
                 try {
-                    value = Double.parseDouble(text.replace(',', '.'));
+                    value = Double.parseDouble(normalized);
                 } catch (NumberFormatException ex) {
                     throw new IOException("Ячейка (" + (i + 1) + ", " + (j + 1) + ") не является числом: " + text);
                 }
-                // «0» — отсутствие ребра (старый формат), «0.0» — ребро с нулевым весом.
-                if (value == 0 && !text.contains(".")) {
+                // «0» — отсутствие ребра (старый формат), «0.0»/«0,0» — ребро с нулевым весом.
+                if (value == 0 && normalized.equals("0")) {
                     continue;
                 }
                 String to = ids.get(j);
