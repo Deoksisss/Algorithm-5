@@ -220,15 +220,15 @@ public final class GraphView extends Pane {
             String id = selectedVertex;
             if (graph.removeVertex(id)) {
                 selectedVertex = null;
-                status("Вершина " + id + " удалена вместе с инцидентными рёбрами.");
                 notifyGraphChanged();
+                status("Вершина " + id + " удалена вместе с инцидентными рёбрами.");
             }
         } else {
             Edge edge = getSelectedEdge();
             if (edge != null && graph.removeEdge(edge)) {
                 selectedEdgeKey = null;
-                status("Ребро " + edge.getFrom() + " — " + edge.getTo() + " удалено.");
                 notifyGraphChanged();
+                status("Ребро " + edge.getFrom() + " — " + edge.getTo() + " удалено.");
             }
         }
         notifySelection();
@@ -292,17 +292,17 @@ public final class GraphView extends Pane {
                         pendingVertex = null;
                     }
                     selectedEdgeKey = null;
-                    status("Вершина " + id + " удалена вместе с инцидентными рёбрами.");
                     notifyGraphChanged();
                     notifySelection();
+                    status("Вершина " + id + " удалена вместе с инцидентными рёбрами.");
                 } else if (edge != null) {
                     graph.removeEdge(edge);
                     if (edge.key().equals(selectedEdgeKey)) {
                         selectedEdgeKey = null;
                     }
-                    status("Ребро " + edge.getFrom() + " — " + edge.getTo() + " удалено.");
                     notifyGraphChanged();
                     notifySelection();
+                    status("Ребро " + edge.getFrom() + " — " + edge.getTo() + " удалено.");
                 } else {
                     status("Нажмите на вершину или ребро, которое нужно удалить.");
                 }
@@ -350,8 +350,8 @@ public final class GraphView extends Pane {
     private void onReleased() {
         draggingVertex = null;
         if (moved) {
-            status("Положение вершины изменено.");
             notifyGraphChanged();
+            status("Положение вершины изменено.");
         }
         moved = false;
     }
@@ -657,7 +657,7 @@ public final class GraphView extends Pane {
 
         String label = vertex.getId();
         g.setFill(nodeText(visual));
-        double fontSize = r < 20 ? 10 : (label.length() > 2 ? 13 : 15);
+        double fontSize = r < 20 ? 11 : (label.length() > 2 ? 13 : 15);
         g.setFont(Font.font("Segoe UI", FontWeight.BOLD, fontSize));
         g.setTextAlign(TextAlignment.CENTER);
         g.setTextBaseline(VPos.CENTER);
@@ -728,7 +728,7 @@ public final class GraphView extends Pane {
                         7.5);
             }
             g.setFill(arc.reverse() ? Color.web("#C2410C") : Color.web("#0F766E"));
-            g.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 10));
+            g.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 11));
             g.setTextAlign(TextAlignment.CENTER);
             g.setTextBaseline(VPos.CENTER);
             g.fillText("δ=" + trim(arc.residual()), cx, cy - 8);
@@ -736,8 +736,8 @@ public final class GraphView extends Pane {
     }
 
     private void drawPill(GraphicsContext g, String text, double cx, double cy, Color color, boolean selected) {
-        g.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 10.5));
-        double tw = measure(text, Font.font("Segoe UI", FontWeight.SEMI_BOLD, 10.5));
+        g.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 11));
+        double tw = measure(text, Font.font("Segoe UI", FontWeight.SEMI_BOLD, 11));
         double w = tw + 13;
         double h = 19;
         for (int attempt = 0; attempt < 8; attempt++) {
@@ -760,7 +760,7 @@ public final class GraphView extends Pane {
     }
 
     private void drawBadge(GraphicsContext g, String text, double cx, double cy) {
-        Font font = Font.font("Segoe UI", FontWeight.SEMI_BOLD, 10);
+        Font font = Font.font("Segoe UI", FontWeight.SEMI_BOLD, 11);
         g.setFont(font);
         double tw = measure(text, font);
         double w = tw + 14;
