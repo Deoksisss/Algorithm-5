@@ -69,7 +69,7 @@
 }
 
 .nav-tab:selected {
-    -fx-background-color: linear-gradient(to bottom right, rgba(99,102,241,0.96), rgba(79,70,229,0.96));
+    -fx-background-color: linear-gradient(to bottom right, rgba(79,70,229,0.98), rgba(67,56,202,0.98));
     -fx-effect: dropshadow(gaussian, rgba(79,70,229,0.42), 18, 0.05, 0, 5);
 }
 

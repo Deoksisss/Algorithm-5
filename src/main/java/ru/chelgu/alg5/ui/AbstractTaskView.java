@@ -235,8 +235,7 @@ public abstract class AbstractTaskView extends BorderPane {
         HBox row2 = new HBox(7, importCsv, exportCsv);
         HBox row3 = new HBox(7, demo, clear);
         fileLabel.setWrapText(true);
-        card.getChildren().addAll(eyebrow, title, fileLabel, row1, row2, row3, fileExtras,
-                Ui.caption("Основной формат: .graph. Для матрицы — CSV с разделителем ; или ,."));
+        card.getChildren().addAll(eyebrow, title, fileLabel, row1, row2, row3, fileExtras);
         return card;
     }
 

@@ -546,11 +546,11 @@ public final class GraphView extends Pane {
     private void drawEmpty(GraphicsContext g, double width, double height) {
         g.setTextAlign(TextAlignment.CENTER);
         g.setTextBaseline(VPos.CENTER);
-        g.setFill(Color.web("#94A3B8"));
+        g.setFill(Color.web("#475569"));
         g.setFont(Font.font("Segoe UI", FontWeight.SEMI_BOLD, 22));
         g.fillText("Граф пока пуст", width / 2, height / 2 - 16);
         g.setFont(Font.font("Segoe UI", 13));
-        g.setFill(Color.web("#A8B3C6"));
+        g.setFill(Color.web("#52627A"));
         g.fillText("Выберите «+ Вершина» и нажмите на холст", width / 2, height / 2 + 18);
     }
 
