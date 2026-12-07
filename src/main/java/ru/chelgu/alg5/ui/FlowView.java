@@ -38,6 +38,7 @@ public final class FlowView extends AbstractTaskView {
         run.setOnAction(event -> {
             if (source.getValue() == null || sink.getValue() == null) {
                 Dialogs.warning(owner(), "Не выбраны вершины", "Укажите исток и сток транспортной сети.");
+                setStatus("Проверьте: не выбраны исток и сток.");
                 return;
             }
             startRun(() -> MaxFlowAlgorithms.run(graph, source.getValue(), sink.getValue()));

@@ -39,7 +39,7 @@
 
 .brand-edition {
     -fx-text-fill: #A5B4FC;
-    -fx-font-size: 10px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
     -fx-background-color: rgba(99,102,241,0.17);
     -fx-background-radius: 20;
@@ -75,7 +75,7 @@
 
 .nav-number {
     -fx-text-fill: #73D7EC;
-    -fx-font-size: 10px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
 
@@ -97,11 +97,6 @@
     -fx-text-fill: #E2E8F0;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
-}
-
-.university-subtitle {
-    -fx-text-fill: #74839C;
-    -fx-font-size: 9.5px;
 }
 
 /* ── Заголовок задания ────────────────────────────────────────── */
@@ -141,7 +136,7 @@
     -fx-border-color: #DDE5F1;
     -fx-border-radius: 20;
     -fx-text-fill: #45546B;
-    -fx-font-size: 10px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
     -fx-padding: 6 12;
 }
@@ -499,7 +494,7 @@
 
 .status-dot {
     -fx-text-fill: #10B981;
-    -fx-font-size: 10px;
+    -fx-font-size: 11px;
 }
 
 .status-dot-warning {
@@ -818,8 +813,8 @@
 }
 
 .matrix-table .column-header .label {
-    -fx-text-fill: #52627A;
-    -fx-font-size: 10px;
+    -fx-text-fill: #45546B;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
 

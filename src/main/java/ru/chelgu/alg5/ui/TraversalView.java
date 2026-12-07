@@ -71,6 +71,7 @@ public final class TraversalView extends AbstractTaskView {
         String selected = start.getValue();
         if (selected == null) {
             Dialogs.warning(owner(), "Нет стартовой вершины", "Добавьте вершину или выберите её в списке.");
+            setStatus("Проверьте: не выбрана стартовая вершина.");
             return;
         }
         boolean breadthFirst = bfs.isSelected();

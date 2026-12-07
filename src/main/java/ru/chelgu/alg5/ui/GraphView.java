@@ -256,9 +256,9 @@ public final class GraphView extends Pane {
                 if (added != null) {
                     selectedVertex = added.getId();
                     selectedEdgeKey = null;
-                    status("Добавлена вершина " + added.getId() + ". Задайте её свойства в левой панели.");
                     notifyGraphChanged();
                     notifySelection();
+                    status("Добавлена вершина " + added.getId() + ". Задайте её свойства в левой панели.");
                 }
             }
             case ADD_EDGE -> {

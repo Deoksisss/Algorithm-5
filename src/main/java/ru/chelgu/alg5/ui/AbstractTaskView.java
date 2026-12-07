@@ -266,11 +266,14 @@ public abstract class AbstractTaskView extends BorderPane {
         String value = text == null ? "" : text;
         canvasStatus.setText(value);
         String lower = value.toLowerCase(java.util.Locale.ROOT);
-        if (value.startsWith("Ошибка") || lower.contains("не удалось")
-                || lower.contains("нельзя") || lower.contains("некоррект")) {
+        if (value.startsWith("Ошибка") || lower.contains("не удалось") || lower.contains("некоррект")) {
             statusDot.getStyleClass().setAll("status-dot", "status-dot-error");
         } else if (value.startsWith("Проверьте") || value.startsWith("Нет ")
-                || lower.contains("не изменена") || lower.contains("не изменён")) {
+                || lower.contains("нельзя") || lower.contains("не изменена") || lower.contains("не изменён")
+                || lower.contains("не должны") || lower.contains("не поддерживаются")
+                || lower.contains("не выбраны") || lower.contains("предел")
+                || lower.contains("недопустим") || lower.contains("неприменим")
+                || lower.contains("должны различаться") || lower.contains("граф пуст")) {
             statusDot.getStyleClass().setAll("status-dot", "status-dot-warning");
         } else {
             statusDot.getStyleClass().setAll("status-dot");
@@ -291,6 +294,7 @@ public abstract class AbstractTaskView extends BorderPane {
             AlgorithmRun result = supplier.get();
             if (result.getSteps().isEmpty()) {
                 Dialogs.warning(owner(), "Нет шагов", "Алгоритм не сформировал ни одного шага.");
+                setStatus("Проверьте: алгоритм не сформировал ни одного шага.");
                 return;
             }
             run = result;
@@ -302,7 +306,7 @@ public abstract class AbstractTaskView extends BorderPane {
             }
         } catch (IllegalArgumentException ex) {
             Dialogs.warning(owner(), "Проверьте данные", ex.getMessage());
-            setStatus(ex.getMessage());
+            setStatus("Проверьте: " + ex.getMessage());
         } catch (RuntimeException ex) {
             Dialogs.error(owner(), "Ошибка выполнения", ex.getMessage() == null ? ex.toString() : ex.getMessage());
             setStatus("Ошибка: " + ex.getMessage());

@@ -50,6 +50,7 @@ public final class ShortestPathView extends AbstractTaskView {
         run.setOnAction(event -> {
             if (from.getValue() == null || to.getValue() == null) {
                 Dialogs.warning(owner(), "Не выбраны вершины", "Укажите начальную и конечную вершины.");
+                setStatus("Проверьте: не выбраны начальная и конечная вершины.");
                 return;
             }
             startRun(() -> ShortestPathAlgorithms.run(graph, from.getValue(), to.getValue()));
